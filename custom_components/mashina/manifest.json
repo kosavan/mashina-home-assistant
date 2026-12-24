@@ -1,6 +1,9 @@
 {
   "domain": "mashina",
   "name": "MASHINA",
+  "categories": [
+    "vehicles_transport.cars_evs"
+  ],
   "codeowners": [
     "@kosavan"
   ],
