@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 
 from aiogithubapi import GitHub, GitHubAPI
@@ -27,6 +28,10 @@ async def check():
     version = json.loads((source / "manifest.json").read_bytes())["version"]
     repository = os.environ["GITHUB_REPOSITORY"]
     with TemporaryDirectory() as config:
+        # HACS was imported from a separate checkout before the HA loader ran.
+        # Let both projects share the same custom_components namespace.
+        (Path(config) / "custom_components").mkdir()
+        sys.path.insert(0, config)
         hass = HomeAssistant(config)
         loader.async_setup(hass)
         assert "mashina" not in await loader.async_get_custom_components(hass)
