@@ -1,0 +1,34 @@
+name: Install through HACS
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: hacs/integration
+          ref: 79c9f2a436a03dc38e5ed91defa1b8421bacd396
+          path: hacs-engine
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install the Home Assistant and GitHub client versions used by HACS
+        run: python -m pip install --quiet -r hacs-engine/requirements_action.txt
+      - name: Register, install and load this custom repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/hacs-engine
+        run: python tools/check_hacs_install.py
