@@ -8,9 +8,11 @@
 
 ## Установка
 
+> **Используйте HTTP только в доверенной локальной сети.** При подключении по `http://` Home Assistant с каждым запросом передаёт ключ для чтения без шифрования. По возможности используйте `https://`.
+
 1. На своём [сервере MASHINA](https://github.com/kosavan/mashina/releases/tag/v1.22.1) задайте `MASHINA_API_ENABLED=1`, перезапустите приложение и выдайте ключ только для чтения выбранных автомобилей. Проверьте [инструкцию по доступу](https://github.com/kosavan/mashina/blob/v1.22.1/docs/machine-access.ru.md).
-2. В Home Assistant 2025.4 или новее откройте [Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=kosavan&repository=mashina-home-assistant&category=integration) или [HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=kosavan&repository=mashina-home-assistant&category=integration). В HACS также можно вручную добавить `https://github.com/kosavan/mashina-home-assistant` как пользовательский репозиторий типа «Интеграция». Скачайте MASHINA и перезапустите Home Assistant. При ручной установке файлов скопируйте только [custom_components/mashina](custom_components/mashina) по такому же пути внутри папки конфигурации.
-3. Откройте «Настройки → Устройства и службы → Добавить интеграцию → MASHINA». Введите HTTPS-адрес сервера без `/api` и ключ чтения. Если сервер использует свой центр сертификации, заранее положите его проверенный открытый сертификат PEM в папку конфигурации Home Assistant под именем `mashina-ca.crt`. Истёкший ключ можно заменить через повторную авторизацию.
+2. В Home Assistant 2025.4 или новее найдите **MASHINA** в [HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=kosavan&repository=mashina-home-assistant&category=integration) или откройте её в [Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=kosavan&repository=mashina-home-assistant&category=integration). После обновления каталога HACS добавлять пользовательский репозиторий не нужно. Скачайте MASHINA и перезапустите Home Assistant. При ручной установке файлов скопируйте только [custom_components/mashina](custom_components/mashina) по такому же пути внутри папки конфигурации.
+3. Откройте «Настройки → Устройства и службы → Добавить интеграцию → MASHINA». Введите адрес сервера без `/api` и ключ для чтения. Если сервер использует свой центр сертификации, заранее положите его проверенный открытый сертификат PEM в папку конфигурации Home Assistant под именем `mashina-ca.crt`. Истёкший ключ можно заменить через повторную авторизацию.
 4. Проверьте показания и замените идентификаторы сущностей в [примере карточки](mashina-card.yaml) на фактические.
 
 ## Переход с kosavan/mashina
